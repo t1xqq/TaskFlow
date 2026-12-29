@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10111a">
+  <title>TaskFlow — список задач</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="TaskFlow — главная">
+        <span class="brand-mark">✓</span><span>TaskFlow</span>
+      </a>
+      <span class="local-label"><span class="status-dot"></span> Ваше рабочее пространство</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">ПЛАНИРУЙ. ДЕЛАЙ. ДОСТИГАЙ.</p>
+      <h1>Твои задачи.<br><span>Твой порядок.</span></h1>
+      <p class="subtitle">Собери планы в одном месте и двигайся к результату — шаг за шагом.</p>
+    </section>
+
+    <section class="panel" aria-label="Менеджер задач">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">МОЙ СПИСОК</p>
+          <h2>Задачи на сегодня</h2>
+        </div>
+        <div class="task-count" id="taskCount">0 задач</div>
+      </div>
+
+      <form class="add-form" id="taskForm">
+        <label class="sr-only" for="taskInput">Новая задача</label>
+        <input id="taskInput" type="text" maxlength="120" placeholder="Например, закончить проект..." autocomplete="off" required>
+        <button type="submit"><span aria-hidden="true">＋</span> Добавить</button>
+      </form>
+
+      <div class="progress-block">
+        <div class="progress-copy"><span>Общий прогресс</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <div class="list-heading">
+        <h3>Твой список</h3>
+        <div class="filters" role="group" aria-label="Фильтр задач">
+          <button class="filter active" type="button" data-filter="all">Все</button>
+          <button class="filter" type="button" data-filter="active">Активные</button>
+          <button class="filter" type="button" data-filter="completed">Готовые</button>
+        </div>
+      </div>
+
+      <ul class="task-list" id="taskList" aria-live="polite"></ul>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">✦</div>
+        <h3>Пока здесь пусто</h3>
+        <p>Добавь первую задачу — и начни воплощать планы.</p>
+      </div>
+      <footer class="panel-footer">
+        <span id="remainingText">Нет активных задач</span>
+        <button type="button" class="clear-button" id="clearCompleted">Удалить выполненные</button>
+      </footer>
+    </section>
+
+    <footer class="page-footer">Сделано с вниманием к деталям <span>✦</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
